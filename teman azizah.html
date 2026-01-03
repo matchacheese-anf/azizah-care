@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bunny Teman Malam 🌙</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom, #f0f4ff, #e6e9f0);
+      font-family: 'Comic Sans MS', cursive;
+      text-align: center;
+      margin: 0;
+      padding: 30px;
+      color: #4b3f37;
+      line-height: 1.6;
+    }
+    .bunny {
+      font-size: 4em;
+      margin: 15px 0;
+      animation: bounce 3s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    .title {
+      font-size: 2.3em;
+      color: #8a6ba8;
+      margin: 10px 0;
+    }
+    .subtitle {
+      font-style: italic;
+      color: #6a5a7a;
+      font-size: 1.15em;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 24px;
+      margin: 20px auto;
+      max-width: 540px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      border: 2px dashed #cbbbe9;
+    }
+    button {
+      background: #c9a9d6;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 28px;
+      margin: 10px 8px;
+      font-size: 1.1em;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.25s;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    }
+    button:hover {
+      background: #b88ac9;
+      transform: scale(1.05);
+    }
+    #status {
+      font-size: 1.1em;
+      margin: 18px 0;
+      color: #8b5cf6;
+      font-weight: bold;
+    }
+    .hidden { display: none; }
+    .emoji { font-size: 1.4em; }
+    .stars {
+      font-size: 1.5em;
+      color: #a5b4fc;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bunny">🐰</div>
+  <h1 class="title">Bunny Teman Malam</h1>
+  <p class="subtitle">Penjaga hatiku saat susah tidur 🌙</p>
+
+  <div class="card">
+    <p><strong>Memikirkan...</strong></p>
+    <h3>Nah, gimana nih? Mau mulai ritual 5 menit bahagia?</h3>
+    <div id="status">Sistem telah memproses 0 sesi malam... 😴</div>
+    <p>Sistem siap menemanimu sampai pagi!</p>
+  </div>
+
+  <div class="card">
+    <h3>### Alasan Logis Kenapa Harus Mulai:</h3>
+    <p><strong>#### LOGIKA 1.0</strong><br>
+    Kalau nggak mulai, Bunny bakal nungguin kamu sampai subuh! 😭</p>
+    <p><strong>#### LOGIKA 2.0</strong><br>
+    Kamu kan orangnya baik hati, pasti mau coba 5 menit aja, kan?</p>
+    <p><strong>#### LOGIKA 3.0</strong><br>
+    Ini bukan cuma ritual... ini janji antara kamu dan Bunny! 🤝</p>
+  </div>
+
+  <div class="card">
+    <h3>### 🎮 Biar Gak Boring, Main Game Dulu Yuk!</h3>
+    <p><strong>Tebak Angka Misterius</strong></p>
+    <p>Robot punya angka rahasia 1–10. Tebak dulu baru lanjut tidur!</p>
+    <input type="number" id="gameInput" min="1" max="10" placeholder="1-10">
+    <br>
+    <button onclick="checkGuess()">Cek!</button>
+    <p id="gameResult">Masih belum ditebak nih...</p>
+    <p><em>Hint: Angkanya adalah ???</em></p>
+  </div>
+
+  <div class="card">
+    <h3>### ⏳ Waktu Otomatis Tenang:</h3>
+    <p>Sistem akan otomatis kasih kamu rasa tenang dalam:</p>
+    <div id="countdownAuto">30</div>
+    <p><em>(Tapi lebih seru kalau kamu ikut tantangannya!)</em></p>
+  </div>
+
+  <div class="card hidden" id="rewardCard">
+    <div class="stars">✨</div>
+    <h3>💖 Selesai!</h3>
+    <p>Kamu hebat! Hatimu pasti lebih tenang sekarang.</p>
+    <p><em>"Terima kasih udah jadi teman yang baik. Bunny sayang kamu!"</em></p>
+    <button onclick="restart()" style="background:#8fb996;">Ulangi Ritual Malam</button>
+  </div>
+
+  <footer>
+    Dibuat khusus untuk kamu — yang butuh teman malam-malam 🌌
+  </footer>
+
+  <script>
+    let gameAnswer = Math.floor(Math.random() * 10) + 1;
+    let autoCountdown = 30;
+    let autoTimer;
+
+    function startAutoCountdown() {
+      autoTimer = setInterval(() => {
+        autoCountdown--;
+        document.getElementById('countdownAuto').textContent = autoCountdown;
+        if (autoCountdown <= 0) {
+          clearInterval(autoTimer);
+          completeSession();
+        }
+      }, 1000);
+    }
+
+    function checkGuess() {
+      const input = document.getElementById('gameInput').value;
+      const result = document.getElementById('gameResult');
+      const num = parseInt(input);
+
+      if (!num || num < 1 || num > 10) {
+        result.textContent = "Masukkan angka 1–10 dulu, ya!";
+        return;
+      }
+
+      if (num === gameAnswer) {
+        result.innerHTML = "🎉 Yey! Benar! Kamu hebat!";
+        completeSession();
+      } else {
+        result.textContent = "Coba lagi! Hint: Angkanya adalah ???";
+      }
+    }
+
+    function completeSession() {
+      clearInterval(autoTimer);
+      document.getElementById('status').textContent = "Sistem telah memproses 1 sesi malam... 🌙";
+      document.getElementById('rewardCard').classList.remove('hidden');
+      
+      // Sembunyikan bagian awal
+      const cards = document.querySelectorAll('.card:not(#rewardCard)');
+      cards.forEach(card => card.classList.add('hidden'));
+    }
+
+    function restart() {
+      // Reset data
+      gameAnswer = Math.floor(Math.random() * 10) + 1;
+      autoCountdown = 30;
+      document.getElementById('gameInput').value = '';
+      document.getElementById('gameResult').textContent = "Masih belum ditebak nih...";
+      document.getElementById('countdownAuto').textContent = "30";
+      
+      // Tampilan
+      document.getElementById('rewardCard').classList.add('hidden');
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(card => card.classList.remove('hidden'));
+      
+      // Mulai ulang hitung mundur
+      startAutoCountdown();
+    }
+
+    // Jalankan saat halaman buka
+    window.onload = function() {
+      startAutoCountdown();
+    };
+  </script>
+
+</body>
+</html>
